@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rich Anthony Photography
 
-## Getting Started
+Production-ready Next.js site for portfolio, booking, and print checkout.
 
-First, run the development server:
+## Environment Variables
+
+Create a `.env.local` file in the project root:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Public cloud name for client-side Cloudinary image loading
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
+
+# Server-side Cloudinary Admin API credentials (for folder fetch)
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+CLOUDINARY_GALLERY_FOLDER=portfolio
+GALLERY_REVALIDATE_SECONDS=300
+
+# Stripe
+STRIPE_SECRET_KEY=sk_live_or_test_key
+BOOKING_DEPOSIT_CENTS=25000
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+
+# Email via Resend
+RESEND_API_KEY=re_xxx
+BOOKING_NOTIFY_EMAIL=photographer@example.com
+BOOKING_FROM_EMAIL=Studio <bookings@yourdomain.com>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cloudinary Gallery Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Upload images to the folder in `CLOUDINARY_GALLERY_FOLDER` (default: `portfolio`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Optional organization approaches:
+- Use subfolders like `portfolio/nature/...` and `portfolio/sports/...`.
+- Or apply Cloudinary tags and the first tag becomes the category.
 
-## Learn More
+The gallery will auto-populate from Cloudinary with no code changes. Images are rendered with:
+- Cloudinary auto format/quality
+- Enforced 3:2 ratio (`c_fill,ar_3:2,g_auto`)
+- Lazy loading via `next/image`
+- Responsive widths via `sizes`
 
-To learn more about Next.js, take a look at the following resources:
+## Stripe Flows
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Booking form posts to `POST /api/booking-inquiry`
+- Server creates Stripe Checkout session for the deposit and returns checkout URL
+- Client redirects immediately to Stripe
+- Print purchase uses server action `createPrintCheckout` and redirects to Stripe
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If a print size has a `stripePriceId`, that price is used. Otherwise dynamic Stripe `price_data` is used.
 
-## Deploy on Vercel
+## Email Notifications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`POST /api/booking-inquiry` sends a booking email to `BOOKING_NOTIFY_EMAIL` with:
+- name
+- email
+- service type
+- date
+- message
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.

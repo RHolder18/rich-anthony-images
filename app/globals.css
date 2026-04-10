@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -10,17 +10,98 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-cormorant: var(--font-cormorant-garamond);
+  --font-montserrat: var(--font-montserrat-var);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.12);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ken-burns {
+  position: absolute;
+  inset: 0;
+  animation: kenBurns 9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.cinematic-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.12) 38%,
+    rgba(0, 0, 0, 0.12) 62%,
+    rgba(0, 0, 0, 0.68) 100%
+  );
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+/* Smooth summary marker removal */
+details summary::-webkit-details-marker { display: none; }
+
+/* Subtle fade-in for status banners */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInDown 0.28s ease-out both;
+}
+
+/* Admin font brightness lift */
+.admin-shell {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.admin-shell .text-white\/35 { color: rgba(255, 255, 255, 0.52); }
+.admin-shell .text-white\/40 { color: rgba(255, 255, 255, 0.57); }
+.admin-shell .text-white\/45 { color: rgba(255, 255, 255, 0.62); }
+.admin-shell .text-white\/50 { color: rgba(255, 255, 255, 0.68); }
+.admin-shell .text-white\/55 { color: rgba(255, 255, 255, 0.72); }
+.admin-shell .text-white\/60 { color: rgba(255, 255, 255, 0.76); }
+.admin-shell .text-white\/65 { color: rgba(255, 255, 255, 0.8); }
+.admin-shell .text-white\/70 { color: rgba(255, 255, 255, 0.84); }
+.admin-shell .text-white\/75 { color: rgba(255, 255, 255, 0.88); }
+.admin-shell .text-white\/80 { color: rgba(255, 255, 255, 0.92); }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
